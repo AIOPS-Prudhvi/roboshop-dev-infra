@@ -1,13 +1,10 @@
 resource "aws_instance" "mongodb" {
-  ami           = local.ami_id
+  ami           = data.aws_ami.joindevops.id
   instance_type = "t3.micro"
   vpc_security_group_ids = [local.mongodb_sg_id]
-  subnet_id = local.database_subnet_ids
-
-    
-
-  tags = merge (
-
+  subnet_id = local.database_subnet_id
+  
+  tags = merge(
     {
         Name = "${local.common_name}-mongodb"
     },
@@ -23,9 +20,9 @@ resource "terraform_data" "mongodb" {
   connection {
     type        = "ssh"
     user        = "ec2-user"
-    password    = "DevOps@321"
+    password = "DevOps321"
     host        = aws_instance.mongodb.private_ip
-  }  
+  }
 
   provisioner "file" {
     source      = "bootstrap.sh"
