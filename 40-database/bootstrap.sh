@@ -11,6 +11,6 @@ cd /home/ec2-user
 git clone https://github.com/AIOPS-Prudhvi/roboshop-ansible-v3.git
 cd roboshop-ansible-v3
 git pull
-ansible-playbook -e component=$component roboshop.yml -e env=$environment &>> /var/log/roboshop/ansible.log
+ansible-playbook -e component=$component roboshop.yml -e env=$environment # &>> /var/log/roboshop/ansible.log
 
 
