@@ -1,17 +1,28 @@
 {
+	"Version": "2012-10-17",
 	"Statement": [
 		{
-			"Action": "ssm:GetParameter",
+			"Sid": "AllowReadMysqlRootPassword",
 			"Effect": "Allow",
-			"Resource": "arn:aws:ssm:us-east-1:160885265516:parameter/roboshop/dev/mysql_root_password",
-			"Sid": "VisualEditor0"
+			"Action": "ssm:GetParameter",
+			"Resource": "arn:aws:ssm:us-east-1:160885265516:parameter/roboshop/dev/mysql_root_password"
 		},
 		{
-			"Action": "ssm:DescribeParameters",
+			"Sid": "AllowDescribeParameters",
 			"Effect": "Allow",
+			"Action": "ssm:DescribeParameters",
+			"Resource": "*"
+		},
+		{
+			"Sid": "AllowDecryptSsmSecureString",
+			"Effect": "Allow",
+			"Action": "kms:Decrypt",
 			"Resource": "*",
-			"Sid": "VisualEditor1"
+			"Condition": {
+				"StringEquals": {
+					"kms:ViaService": "ssm.us-east-1.amazonaws.com"
+				}
+			}
 		}
-	],
-	"Version": "2012-10-17"
+	]
 }
