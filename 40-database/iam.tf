@@ -1,7 +1,8 @@
 resource "aws_iam_role" "mysql" {
-  name = "${local.common_name}-mysql" # roboshop-dev-mysql
+  name = "${local.common_name}-mysql"
 
-  # This is the trust policy, means we can attach this role to EC2 instance
+  # Terraform's "jsonencode" function converts a
+  # Terraform expression result to valid JSON syntax.
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -17,20 +18,21 @@ resource "aws_iam_role" "mysql" {
   })
 
   tags = merge(
+    local.common_tags,
     {
         Name = "${local.common_name}-mysql"
-    },
-    local.common_tags
+    }
   )
 }
 
 resource "aws_iam_policy" "mysql" {
   name        = "${local.common_name}-mysql"
-  description = "Policy to read MySQL SSM paramter to attach to mysql instance"
+  path        = "/"
+  description = "policy to read mysql ssm parameter to attach to mysql instance"
 
   # Terraform's "jsonencode" function converts a
   # Terraform expression result to valid JSON syntax.
-  policy = file("iam-mysql-policy.jon")
+  policy = file("iam-mysql-policy.json")
 }
 
 resource "aws_iam_role_policy_attachment" "mysql" {
