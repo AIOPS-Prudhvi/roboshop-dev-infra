@@ -15,7 +15,7 @@ provider "aws" {
 terraform {
   backend "s3" {
     bucket = "dev.prudhvi.store"
-    key    = "roboshop-backend-alb.tfstate"
+    key    = "roboshop-catalogue.tfstate"
     region = "us-east-1"
     encrypt = "true"
     use_lockfile = "true"

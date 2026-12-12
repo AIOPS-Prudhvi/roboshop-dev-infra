@@ -8,14 +8,14 @@ variable "environment" {
   default     = "dev"
 }
 
-variable "zone_id" {
-  type        = string
-  default     = "Z0970256W74FS2R5N49F"
-}
+# variable "zone_id" {
+#   type        = string
+#   default     = "Z0970256W74FS2R5N49F"
+# }
 
-variable "domain_name" {
-  type        = string
-  default     = "prudhvi.store"
-}
+# variable "domain_name" {
+#   type        = string
+#   default     = "prudhvi.store"
+# }
 
 
