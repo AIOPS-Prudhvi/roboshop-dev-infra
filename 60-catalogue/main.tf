@@ -98,7 +98,7 @@ resource "aws_lb_target_group" "catalogue" {
   protocol = "HTTP"
   vpc_id   = local.vpc_id
   deregistration_delay = 30
-  health_check = {
+  health_check {
     healthy_threshold = 2
     interval = 10
     matcher = 200-299
@@ -109,3 +109,4 @@ resource "aws_lb_target_group" "catalogue" {
     unhealthy_threshold = 2
   }
 }
+
