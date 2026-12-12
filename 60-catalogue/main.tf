@@ -36,7 +36,7 @@ resource "terraform_data" "catalogue" {
   provisioner "remote-exec" {
     inline = [
       "chmod +x /tmp/bootstrap.sh",
-      "sudo sh /tmp/bootstrap.sh catalogue ${var.environment}"
+      "sudo sh /tmp/bootstrap.sh catalogue ${var.environment} ${app_version}"
     ]
   }
 }
@@ -45,4 +45,17 @@ resource "aws_ec2_instance_state" "catalogue" {
   instance_id = aws_instance.catalogue.id
   state       = "stopped"
   depends_on = [terraform_data.catalogue]
+}
+resource "aws_ami_from_instance" "catalogur" {
+  name               = "${local.common_name}-catalogue-${app_version}-${aws_instance.catalogue.id}"
+  source_instance_id = aws_instance.catalogue.id
+  depends_on = [aws_ec2_instance_state.catalogue]
+
+  tags = merge (
+
+    {
+        Name = "${local.common_name}-catalogue-${app_version}-${aws_instance.catalogue.id}"
+    },
+    local.common_tags
+  )  
 }
