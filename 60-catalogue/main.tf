@@ -111,7 +111,7 @@ resource "aws_lb_target_group" "catalogue" {
 }
 
 resource "aws_autoscaling_group" "catalogue" {
-  name                      = "${local.common_name}-catalogur-ASG"
+  name                      = "${local.common_name}-catalogue-ASG"
   max_size                  = 10  
   min_size                  = 1
   health_check_grace_period = 120
@@ -152,7 +152,7 @@ resource "aws_autoscaling_group" "catalogue" {
 }
 
 resource "aws_autoscaling_policy" "catalogue" {
-  autoscaling_group_name = "aws_autoscaling_group.catalogue.name"
+  autoscaling_group_name = aws_autoscaling_group.catalogue.name
   name                   = "${local.common_name}-ASG_policy"
   policy_type            = "TargetTrackingScaling"  
   estimated_instance_warmup = 120
