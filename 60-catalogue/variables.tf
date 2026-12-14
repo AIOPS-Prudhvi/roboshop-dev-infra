@@ -17,9 +17,9 @@ variable "app_version" {
 #   default     = "Z0970256W74FS2R5N49F"
 # }
 
-# variable "domain_name" {
-#   type        = string
-#   default     = "prudhvi.store"
-# }
+variable "domain_name" {
+  type        = string
+  default     = "prudhvi.store"
+}
 
 
