@@ -194,7 +194,7 @@ resource "terraform_data" "catalogue" {
 
 
   provisioner "local-exec" {
-    inline = [
+    command = [
       "aws ec2 stop-instances --instance-ids ${aws_instance.catalogue.id}"
       ]
   }
