@@ -130,6 +130,14 @@ resource "aws_autoscaling_group" "catalogue" {
   }
   target_group_arns = [aws_lb_target_group.catalogue.arn]
 
+  instance_refresh {
+    strategy = "Rolling"
+    preferences {
+      min_healthy_percentage = 50
+    }
+    triggers = ["launch_template"]
+  }
+
   dynamic "tag" {
     for_each = merge (
       {
@@ -143,6 +151,9 @@ resource "aws_autoscaling_group" "catalogue" {
       propagate_at_launch = true
     }  
   }
+
+
+
 
   timeouts {
     delete = "15m"
