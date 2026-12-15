@@ -186,7 +186,7 @@ resource "aws_lb_listener_rule" "host_based_weighted_routing" {
   }
 }
 
-resource "terraform_data" "catalogue" {
+resource "terraform_data" "catalogue_delete" {
   triggers_replace = [
     aws_instance.catalogue.id
   ]
@@ -195,7 +195,7 @@ resource "terraform_data" "catalogue" {
 
   provisioner "local-exec" {
     command = [
-      "aws ec2 stop-instances --instance-ids ${aws_instance.catalogue.id}"
+      "aws ec2 terminate-instances --instance-ids ${aws_instance.catalogue.id}"
       ]
   }
 }
